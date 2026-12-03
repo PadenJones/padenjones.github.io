@@ -1,5 +1,15 @@
 # Resume
 
+This repo is my career archive. Every role, accomplishment, and metric from past resumes lives
+here as structured Markdown, one folder per job. I pair it with
+[Claude Code](https://claude.com/claude-code) to generate resumes tailored to specific roles, so
+every bullet traces back to a verified source instead of being rewritten from memory. Each role
+below links to its full details.
+
+> **[View my current resume on GitHub Pages →](https://padenjones.github.io/resume/)**
+
+---
+
 **Name:** Paden Jones  
 **Role:** Senior Software Engineer  
 **Experience:** 9+ years  
