@@ -91,6 +91,19 @@
     }
     .row > :last-child { text-align: right; white-space: nowrap; }
     .org { font-weight: 700; }
+    .entry > .row:first-child > :last-child { font-weight: 700; }
+    .entry > .row + .row > :last-child { font-style: italic; }
+
+    /* Cursor sparks: drawn behind the sheet, never block clicks */
+    .sparks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sheet { position: relative; z-index: 1; }
 
     ul { margin: 0; padding: 0; list-style: none; }
     li {
@@ -126,6 +139,7 @@
       body { background: #fff; }
       .sheet { margin: 0; padding: 0; max-width: none; box-shadow: none; }
       .entry, li { break-inside: avoid; }
+      .sparks { display: none; }
     }
   </style>
 </head>
@@ -196,5 +210,83 @@
       </article>
     </section>
   </main>
+
+  <canvas class="sparks" aria-hidden="true"></canvas>
+  <script>
+    // Tiny square sparks that fall from the cursor while it's off the resume sheet.
+    (function () {
+      var canvas = document.querySelector('.sparks');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canvas || reduceMotion || !canHover) { if (canvas) canvas.remove(); return; }
+
+      var ctx = canvas.getContext('2d');
+      var colors = ['#ffd166', '#ff9f1c', '#ff6b35', '#fff3b0', '#ffffff'];
+      var particles = [];
+      var MAX = 400;
+      var dpr = 1;
+      var running = false;
+      var last = 0;
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(window.innerWidth * dpr);
+        canvas.height = Math.round(window.innerHeight * dpr);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function spawn(x, y, n) {
+        for (var i = 0; i < n && particles.length < MAX; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 40 + Math.random() * 140;
+          particles.push({
+            x: x, y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed + 30,  // downward bias
+            size: Math.random() < 0.7 ? 2 : 3,
+            life: 0,
+            ttl: 0.5 + Math.random() * 0.7,
+            color: colors[(Math.random() * colors.length) | 0]
+          });
+        }
+        if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+      }
+
+      function tick(now) {
+        var dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.life += dt;
+          if (p.life >= p.ttl || p.y > window.innerHeight + 10) { particles.splice(i, 1); continue; }
+          p.vy += 650 * dt;       // gravity
+          p.vx *= 1 - 1.5 * dt;   // air drag
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          ctx.globalAlpha = 1 - p.life / p.ttl;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+
+        if (particles.length) requestAnimationFrame(tick);
+        else running = false;
+      }
+
+      document.addEventListener('mousemove', function (e) {
+        if (e.target.closest && e.target.closest('.sheet')) return;
+        var dist = Math.hypot(e.movementX || 0, e.movementY || 0);
+        spawn(e.clientX, e.clientY, Math.min(2 + Math.round(dist / 6), 8));
+      });
+      document.addEventListener('mousedown', function (e) {
+        if (e.target.closest && e.target.closest('.sheet')) return;
+        spawn(e.clientX, e.clientY, 30);
+      });
+    })();
+  </script>
 </body>
 </html>
