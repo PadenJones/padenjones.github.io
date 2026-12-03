@@ -13,9 +13,21 @@ high-impact, keyword-matched, and fully truthful.
 | `experience/YYYY-MM-<company-slug>/README.md` | Full detail for one job: the source of truth for bullets |
 | `methodologies/` | Bullet-writing frameworks: `xyz.md`, `par.md`, `star.md` |
 | `templates/Resume - Paden Jones.docx` | Layout template for designed resumes: formatting only |
-| `index.html` | Public resume page on GitHub Pages (padenjones.github.io/resume), mirroring the current Word resume |
+| `index.html` | Public resume page on GitHub Pages (padenjones.github.io), mirroring the current Word resume |
 | `_config.yml` | GitHub Pages config; excludes Claude's working files from the published site |
 | `applications/` | Tailored output, one subfolder per posting (created on first use) |
+
+## Remotes
+
+This repo is mirrored to two GitHub repos, and every push must go to both:
+
+- `PadenJones/resume`: the main archive (and the only fetch source)
+- `PadenJones/padenjones.github.io`: serves `index.html` at https://padenjones.github.io/
+
+`origin` has both as push URLs, so a plain `git push` updates both. Don't remove either push
+URL or push to only one; if a push to one fails, re-push so they stay in sync. Make changes
+locally, not through GitHub's web editor, since web edits land in only one repo. Commit and
+push only when Paden asks.
 
 ## Creating a tailored resume
 
