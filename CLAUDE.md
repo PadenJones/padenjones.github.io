@@ -13,6 +13,8 @@ high-impact, keyword-matched, and fully truthful.
 | `experience/YYYY-MM-<company-slug>/README.md` | Full detail for one job: the source of truth for bullets |
 | `methodologies/` | Bullet-writing frameworks: `xyz.md`, `par.md`, `star.md` |
 | `templates/Resume - Paden Jones.docx` | Layout template for designed resumes: formatting only |
+| `index.html` | Public resume page on GitHub Pages (padenjones.github.io/resume), mirroring the current Word resume |
+| `_config.yml` | GitHub Pages config; excludes Claude's working files from the published site |
 | `applications/` | Tailored output, one subfolder per posting (created on first use) |
 
 ## Creating a tailored resume

@@ -1,0 +1,9 @@
+title: Paden Jones
+theme: jekyll-theme-minimal
+
+# Keep Claude's working files off the published site
+exclude:
+  - CLAUDE.md
+  - methodologies/
+  - templates/
+  - applications/
