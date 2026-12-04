@@ -14,8 +14,11 @@ high-impact, keyword-matched, and fully truthful.
 | `methodologies/` | Bullet-writing frameworks: `xyz.md`, `par.md`, `star.md` |
 | `templates/Resume - Paden Jones.docx` | Layout template for designed resumes: formatting only |
 | `index.html` | Public resume page on GitHub Pages (padenjones.github.io), mirroring the current Word resume |
+| `.secrets.md` | Private details (email, phone, other secrets) for resume headers; gitignored, never commit or publish |
+| `.secrets.md.bak` | Redacted, tracked copy of `.secrets.md` showing its fields; update both together |
 | `_config.yml` | GitHub Pages config; excludes Claude's working files from the published site |
-| `applications/` | Tailored output, one subfolder per posting (created on first use) |
+| `output/<company>/<job-id>/` | Tailored output per posting: resume, cover letter, saved posting (created by `/tailor`) |
+| `.claude/skills/tailor/` | The `/tailor` skill: job URL in, tailored resume and cover letter out |
 
 ## Remotes
 
@@ -54,8 +57,8 @@ push only when Paden asks.
    `templates/Resume - Paden Jones.docx`: keep its layout, fonts, spacing, and section order,
    and replace all of its text with the tailored content. The template is for formatting only;
    never take content from it, since `experience/` is the source of truth. Its email and phone
-   are `[email]` and `[phone]` placeholders; leave them for Paden to fill in.
-7. **Save and report.** Save to `applications/YYYY-MM-<company>-<role>/` as `resume.md` or
+   are `[email]` and `[phone]` placeholders; fill them from `.secrets.md`.
+7. **Save and report.** Save to `output/<company>/<job-id>/` as `resume.md` or
    `resume.docx` (and `cover-letter.md` if written). Then tell Paden which priorities the resume covers, which
    gaps you found, and any bullets you reframed.
 

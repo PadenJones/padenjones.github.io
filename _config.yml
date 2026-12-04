@@ -6,4 +6,5 @@ exclude:
   - CLAUDE.md
   - methodologies/
   - templates/
-  - applications/
+  - output/
+  - .claude/
