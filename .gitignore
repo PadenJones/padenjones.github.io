@@ -2,3 +2,5 @@ output/
 
 # Private secrets (contact details, etc.); .secrets.md.bak is the redacted, tracked copy
 .secrets.md
+
+.DS_Store
